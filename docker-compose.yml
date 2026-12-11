@@ -1,0 +1,14 @@
+# Opsional (dosen cukup memakai `docker run`). Untuk uji lokal:
+#   docker compose up --build
+services:
+  portfolio:
+    image: ${DOCKERHUB_USER:-username}/fahri-portfolio:${TAG:-latest}
+    build: .
+    ports:
+      - "8080:3000"
+    # Aktifkan baris di bawah jika ingin data kontak bertahan walau container dihapus:
+    # volumes:
+    #   - portfolio-data:/var/lib/mysql
+    restart: unless-stopped
+# volumes:
+#   portfolio-data:
